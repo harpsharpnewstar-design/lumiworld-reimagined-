@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11131d">
+  <meta name="description" content="Discover Lumiworld Reborn, a Terraria mod made for Bunny Loader.">
+  <title>Lumiworld Reborn — Terraria Mod</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f5f0ff;
+      --muted: #b9b3cb;
+      --night: #11131d;
+      --panel: rgba(28, 28, 43, .78);
+      --line: rgba(220, 204, 255, .15);
+      --lilac: #c7a4ff;
+      --mint: #a6f0d1;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(123, 79, 182, .19), transparent 47rem),
+        var(--night);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-block: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 750; letter-spacing: .02em; }
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px solid rgba(199, 164, 255, .55);
+      border-radius: 11px;
+      color: var(--lilac);
+      background: rgba(199, 164, 255, .1);
+      font-size: 19px;
+    }
+    .nav-link { color: var(--muted); text-decoration: none; font-size: .93rem; }
+    .nav-link:hover { color: var(--ink); }
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 565px;
+      place-items: center;
+      padding-block: 80px 96px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .moon {
+      position: absolute;
+      z-index: -1;
+      top: 36px;
+      left: 50%;
+      width: 285px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(215, 190, 255, .16);
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 38%, rgba(199, 164, 255, .15), rgba(109, 74, 148, .04) 64%, transparent 65%);
+      box-shadow: 0 0 100px rgba(165, 118, 225, .11), inset 0 0 48px rgba(165, 118, 225, .08);
+    }
+    .moon::before, .moon::after {
+      position: absolute;
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 15px var(--mint);
+    }
+    .moon::before { top: 21%; left: 1%; }
+    .moon::after { right: -10%; bottom: 29%; width: 3px; height: 3px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--mint);
+      background: rgba(14, 22, 27, .56);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    h1 {
+      max-width: 850px;
+      margin: 23px 0 12px;
+      font-size: clamp(3.25rem, 9vw, 6.3rem);
+      line-height: .99;
+      letter-spacing: -.065em;
+      text-wrap: balance;
+    }
+    h1 span {
+      color: var(--lilac);
+      background: linear-gradient(105deg, #dfcaff, #ad8be9 68%, #a6f0d1);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-copy { max-width: 570px; margin: 14px auto 28px; color: var(--muted); font-size: clamp(1rem, 2vw, 1.13rem); }
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 19px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: .94rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); border-color: rgba(199, 164, 255, .55); }
+    .button-primary { border-color: transparent; color: #171320; background: linear-gradient(105deg, #d9bdff, #b493ed); }
+    .button-primary:hover { background: linear-gradient(105deg, #e5d4ff, #c3a7f4); }
+    .button-muted { color: #dfd9eb; background: rgba(255, 255, 255, .035); }
+    .arrow { font-size: 1.1em; }
+    .status { margin: 15px 0 0; color: #a9a3b9; font-size: .83rem; }
+    .status strong { color: #f1cd92; font-weight: 650; }
+    .content { padding-bottom: 70px; }
+    .section-heading { margin-bottom: 18px; }
+    .section-heading p { margin: 0 0 5px; color: var(--mint); font-size: .77rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    h2 { margin: 0; font-size: clamp(1.55rem, 4vw, 2rem); letter-spacing: -.035em; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card {
+      min-height: 176px;
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: linear-gradient(145deg, rgba(39, 37, 55, .8), rgba(23, 24, 36, .78));
+    }
+    .card-icon { display: grid; width: 36px; aspect-ratio: 1; place-items: center; margin-bottom: 15px; border-radius: 11px; color: var(--lilac); background: rgba(199, 164, 255, .1); font-size: 1.12rem; }
+    .card:nth-child(2) .card-icon { color: var(--mint); background: rgba(166, 240, 209, .09); }
+    .card:nth-child(3) .card-icon { color: #f1cd92; background: rgba(241, 205, 146, .09); }
+    .card h3 { margin: 0 0 5px; font-size: 1.03rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .91rem; }
+    .notice {
+      display: flex;
+      gap: 13px;
+      margin-top: 22px;
+      padding: 18px 20px;
+      border: 1px solid rgba(199, 164, 255, .18);
+      border-radius: 14px;
+      color: var(--muted);
+      background: rgba(199, 164, 255, .045);
+      font-size: .9rem;
+    }
+    .notice-icon { color: var(--lilac); font-weight: 800; }
+    .notice p { margin: 0; }
+    .notice strong { color: var(--ink); }
+    footer { border-top: 1px solid var(--line); color: #9791a7; font-size: .83rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; padding-block: 22px; }
+    footer p { margin: 0; }
+    @media (max-width: 700px) {
+      .hero { min-height: 510px; padding-block: 72px 76px; }
+      .moon { top: 46px; width: 225px; }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: 0; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#top" aria-label="Lumiworld Reborn home">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span>Lumiworld Reborn</span>
+    </a>
+    <a class="nav-link" href="#about">About the mod <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="moon" aria-hidden="true"></div>
+      <div>
+        <span class="eyebrow">A Terraria mod for Bunny Loader</span>
+        <h1 id="hero-title">A little more <span>wonder.</span></h1>
+        <p class="hero-copy">Meet Lumiworld Reborn — a community-made Terraria mod. Find the download and details here as they become available.</p>
+        <div class="actions">
+          <a class="button button-primary" href="#download">Get the mod <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="button button-muted" href="#about">Explore the page</a>
+        </div>
+        <p class="status" id="download"><strong>Download coming soon</strong> — the mod file hasn’t been added yet.</p>
+      </div>
+    </section>
+
+    <section class="wrap content" id="about" aria-labelledby="about-title">
+      <div class="section-heading">
+        <p>Start your adventure</p>
+        <h2 id="about-title">About Lumiworld Reborn</h2>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">◈</span>
+          <h3>Made for Terraria</h3>
+          <p>A fan-made mod project for players looking to explore something new.</p>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">✧</span>
+          <h3>Bunny Loader</h3>
+          <p>Designed for use with Bunny Loader. Check your loader’s documentation for installation help.</p>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">☾</span>
+          <h3>More details soon</h3>
+          <p>Supported game versions, features, and release notes will be shared here when confirmed.</p>
+        </article>
+      </div>
+      <aside class="notice">
+        <span class="notice-icon" aria-hidden="true">✦</span>
+        <p><strong>Getting started</strong><br>Install Bunny Loader using its official instructions. Once the mod release is available, download the file from this page and follow Bunny Loader’s mod installation steps.</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p>Fan-made project. Terraria is a trademark of Re-Logic.</p>
+      <p>Lumiworld Reborn is not affiliated with or endorsed by Re-Logic.</p>
+    </div>
+  </footer>
+</body>
+</html>
