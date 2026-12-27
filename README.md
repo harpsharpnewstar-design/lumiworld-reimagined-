@@ -4,8 +4,7 @@ A GitHub Pages landing page for **Lumiworld Reborn**, a Terraria mod for Bunny L
 
 ## GitHub Pages
 
-The site is deployed by `.github/workflows/pages.yml` whenever changes are pushed to `main`.
-In the repository settings, open **Pages** and select **GitHub Actions** as the build and deployment source.
+In the repository settings, open **Pages** and select **Deploy from a branch**. Choose `main` and `/(root)`, then save. The site is served from `index.html`.
 
 ## Mod download
 
